@@ -32,7 +32,7 @@ function App() {
       default:
         return (
           <div className="home" data-testid="home-view">
-            <h1>Proyecto de Ejemplo - Playwright Testing</h1>
+            <h3>Proyecto de Ejemplo - Playwright Testing Example</h3>
             <p>
               Esta es una aplicación de demostración para aprender testing con
               Playwright.

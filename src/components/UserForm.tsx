@@ -9,6 +9,9 @@ export default function UserForm() {
     role: "user",
   });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+
+  // Debug: log errors state changes
+  console.log("Current errors state:", errors);
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
@@ -25,19 +28,28 @@ export default function UserForm() {
 
     if (!formData.email.trim()) {
       newErrors.email = "El email es requerido";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Email inválido";
+    } else {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const isValidEmail = emailRegex.test(formData.email);
+      console.log(`Email validation: "${formData.email}" -> ${isValidEmail}`);
+      if (!isValidEmail) {
+        newErrors.email = "Email inválido";
+      }
     }
 
+    console.log("Validating form with data:", formData);
+    console.log("Validation errors:", newErrors);
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    console.log("Form submitted!");
     setSubmitStatus("idle");
 
     if (!validateForm()) {
+      console.log("Validation failed, returning");
       return;
     }
 
@@ -89,11 +101,27 @@ export default function UserForm() {
             data-testid="email-input"
             className={errors.email ? "error" : ""}
           />
-          {errors.email && (
-            <span className="error-message" data-testid="email-error">
-              {errors.email}
-            </span>
-          )}
+          {/* Always show the error message for debugging */}
+          <span
+            className="error-message"
+            data-testid="email-error"
+            style={{ display: errors.email ? "block" : "none" }}
+          >
+            {errors.email || "No error"}
+          </span>
+          {/* Debug: mostrar estado de errores */}
+          <div
+            style={{
+              fontSize: "12px",
+              color: "red",
+              border: "1px solid red",
+              padding: "4px",
+              backgroundColor: "yellow",
+            }}
+          >
+            Debug - errors.email: "{errors.email || "undefined"}" | errors:{" "}
+            {JSON.stringify(errors)}
+          </div>
         </div>
 
         <div className="form-group">
